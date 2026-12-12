@@ -3,7 +3,7 @@
 把 XIU2、ngosang、animeTrackerList、newTrackon 的精选与全量 Tracker 列表合并、去重后的订阅源。
 GitHub Actions 每天 04:00（Asia/Shanghai）自动重新抓取并提交。
 
-- 最后更新：2026-12-12 16:10 UTC+8
+- 最后更新：2026-12-12 16:11 UTC+8
 - 生成脚本：scripts/build.py（Python 标准库，无第三方依赖）
 - 去重规则：忽略大小写与末尾斜杠；剔除 XIU2 黑名单中的条目；只保留 http / https / udp / ws / wss 且带主机名的地址
 
