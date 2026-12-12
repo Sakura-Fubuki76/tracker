@@ -1,0 +1,98 @@
+{
+  "generatedAt": "2026-12-12T16:10:27+0800",
+  "generatedAtUtc": "2026-12-12T08:10:27Z",
+  "branch": "main",
+  "counts": {
+    "best": 111,
+    "all": 1177,
+    "best_ip": 21,
+    "all_ip": 238
+  },
+  "sources": [
+    {
+      "name": "XIU2 best",
+      "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/best.txt",
+      "tiers": [
+        "best",
+        "all"
+      ],
+      "fetched": 87,
+      "ok": true
+    },
+    {
+      "name": "ngosang best",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt",
+      "tiers": [
+        "best",
+        "all"
+      ],
+      "fetched": 20,
+      "ok": true
+    },
+    {
+      "name": "animeTrackerList best",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_best.txt",
+      "tiers": [
+        "best",
+        "all"
+      ],
+      "fetched": 25,
+      "ok": true
+    },
+    {
+      "name": "ngosang best (IP)",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best_ip.txt",
+      "tiers": [
+        "best_ip"
+      ],
+      "fetched": 20,
+      "ok": true
+    },
+    {
+      "name": "animeTrackerList best (IP)",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_best_ip.txt",
+      "tiers": [
+        "best_ip"
+      ],
+      "fetched": 1,
+      "ok": true
+    },
+    {
+      "name": "newTrackon stable",
+      "url": "https://newtrackon.com/api/stable",
+      "tiers": [
+        "best",
+        "all"
+      ],
+      "fetched": 65,
+      "ok": true
+    },
+    {
+      "name": "XIU2 all",
+      "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
+      "tiers": [
+        "all"
+      ],
+      "fetched": 142,
+      "ok": true
+    },
+    {
+      "name": "ngosang all",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
+      "tiers": [
+        "all"
+      ],
+      "fetched": 90,
+      "ok": true
+    },
+    {
+      "name": "animeTrackerList all",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_all.txt",
+      "tiers": [
+        "all"
+      ],
+      "fetched": 1086,
+      "ok": true
+    }
+  ]
+}

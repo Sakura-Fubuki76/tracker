@@ -1,0 +1,57 @@
+{
+  "repo": "Sakura-Fubuki76/tracker",
+  "branch": "main",
+  "blacklist": [
+    {
+      "name": "XIU2 blacklist",
+      "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/blacklist.txt"
+    }
+  ],
+  "sources": [
+    {
+      "name": "XIU2 best",
+      "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/best.txt",
+      "tiers": ["best", "all"]
+    },
+    {
+      "name": "ngosang best",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best.txt",
+      "tiers": ["best", "all"]
+    },
+    {
+      "name": "animeTrackerList best",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_best.txt",
+      "tiers": ["best", "all"]
+    },
+    {
+      "name": "ngosang best (IP)",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_best_ip.txt",
+      "tiers": ["best_ip"]
+    },
+    {
+      "name": "animeTrackerList best (IP)",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_best_ip.txt",
+      "tiers": ["best_ip"]
+    },
+    {
+      "name": "newTrackon stable",
+      "url": "https://newtrackon.com/api/stable",
+      "tiers": ["best", "all"]
+    },
+    {
+      "name": "XIU2 all",
+      "url": "https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt",
+      "tiers": ["all"]
+    },
+    {
+      "name": "ngosang all",
+      "url": "https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt",
+      "tiers": ["all"]
+    },
+    {
+      "name": "animeTrackerList all",
+      "url": "https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_all.txt",
+      "tiers": ["all"]
+    }
+  ]
+}
