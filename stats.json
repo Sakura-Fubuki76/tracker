@@ -1,12 +1,12 @@
 {
-  "generatedAt": "2026-12-12T16:11:17+0800",
-  "generatedAtUtc": "2026-12-12T08:11:17Z",
+  "generatedAt": "2026-12-12T16:14:02+0800",
+  "generatedAtUtc": "2026-12-12T08:14:02Z",
   "branch": "main",
   "counts": {
     "best": 111,
     "all": 1177,
     "best_ip": 21,
-    "all_ip": 238
+    "all_ip": 257
   },
   "sources": [
     {

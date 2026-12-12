@@ -7,9 +7,9 @@ that are not well-formed tracker URLs, dedupes case-insensitively while keeping
 the curated order, then writes:
 
     best.txt     merged "best" trackers
-    all.txt      merged "best" + full lists
-    best_ip.txt  best.txt limited to raw-IP hosts (helps with poisoned DNS)
-    all_ip.txt   all.txt limited to raw-IP hosts
+    all.txt      merged "best" + full lists (always a superset of best.txt)
+    best_ip.txt  merged IP-only "best" trackers (helps with poisoned DNS)
+    all_ip.txt   every IP-only tracker (always a superset of best_ip.txt)
     stats.json   per-source counts and build timestamp
     README.md    regenerated usage page
 
@@ -35,6 +35,7 @@ UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) tracker-list-builder/1.0"
 SCHEMES = {"http", "https", "udp", "ws", "wss"}
 URL_RE = re.compile(r"^(?:https?|udp|wss?)://[^\s/?#]+(?:/[^\s]*)?$", re.I)
 CST = timezone(timedelta(hours=8), "Asia/Shanghai")
+TIERS = ("best", "all", "best_ip")
 
 
 def fetch(url: str, attempts: int = 3, timeout: int = 45) -> str:
@@ -100,9 +101,9 @@ def build_readme(cfg: dict, counts: dict, sources: list[dict], stamp: str) -> st
 
     rows = [
         ("best.txt", "精选合并，日常用这个", counts["best"]),
-        ("best_ip.txt", "同上，仅 IP 主机（DNS 被污染时用）", counts["best_ip"]),
+        ("best_ip.txt", "精选里的纯 IP 条目（DNS 被污染时用）", counts["best_ip"]),
         ("all.txt", "全量合并", counts["all"]),
-        ("all_ip.txt", "同上，仅 IP 主机", counts["all_ip"]),
+        ("all_ip.txt", "全部纯 IP 条目（含 best_ip）", counts["all_ip"]),
     ]
     table = ["| 文件 | 说明 | 条数 | GitHub Raw | jsDelivr |", "| --- | --- | ---: | --- | --- |"]
     for name, desc, n in rows:
@@ -125,6 +126,8 @@ def build_readme(cfg: dict, counts: dict, sources: list[dict], stamp: str) -> st
     return "\n".join(
         [
             "# Tracker Lists",
+            "",
+            "> 本文件由 scripts/build.py 自动生成，请勿直接修改。",
             "",
             "把 XIU2、ngosang、animeTrackerList、newTrackon 的精选与全量 Tracker 列表合并、去重后的订阅源。",
             "GitHub Actions 每天 04:00（Asia/Shanghai）自动重新抓取并提交。",
@@ -172,11 +175,21 @@ def main() -> int:
         except Exception as exc:  # noqa: BLE001 - blacklist is optional
             print("[blacklist] " + src["name"] + ": skipped (" + str(exc) + ")")
 
-    buckets: dict[str, dict[str, str]] = {"best": {}, "all": {}, "best_ip": {}}
+    buckets: dict[str, dict[str, str]] = {t: {} for t in TIERS}
     report: list[dict] = []
     ok_count = 0
+    best_total = sum(1 for s in cfg["sources"] if "best" in s["tiers"])
+    best_failed = 0
 
     for src in cfg["sources"]:
+        unknown = [t for t in src["tiers"] if t not in buckets]
+        if unknown:
+            print(
+                "[config] " + src["name"] + ": unknown tier(s) " + ", ".join(unknown),
+                file=sys.stderr,
+            )
+            return 1
+
         entry = {
             "name": src["name"],
             "url": src["url"],
@@ -188,6 +201,8 @@ def main() -> int:
             urls = parse(fetch(src["url"]))
         except Exception as exc:  # noqa: BLE001 - one bad source must not stop the build
             entry["error"] = str(exc)
+            if "best" in src["tiers"]:
+                best_failed += 1
             print("[source] " + src["name"] + ": FAILED (" + str(exc) + ")")
             report.append(entry)
             continue
@@ -210,10 +225,25 @@ def main() -> int:
         print("no source could be downloaded, aborting", file=sys.stderr)
         return 1
 
+    if best_total and best_failed == best_total:
+        print("every best-tier source failed, aborting", file=sys.stderr)
+        return 1
+
     best = list(buckets["best"].values())
-    allx = list(buckets["all"].values())
+
+    # all.txt must stay a superset of best.txt, even if a source forgets to
+    # declare the "all" tier.
+    merged_all = dict(buckets["best"])
+    merged_all.update(buckets["all"])
+    allx = list(merged_all.values())
+
     best_ip = [u for u in buckets["best_ip"].values() if is_ip_host(u)]
-    all_ip = [u for u in allx if is_ip_host(u)]
+
+    # Same invariant for the IP variants: all_ip.txt contains best_ip.txt.
+    merged_ip = {key_of(u): u for u in allx if is_ip_host(u)}
+    for u in best_ip:
+        merged_ip.setdefault(key_of(u), u)
+    all_ip = list(merged_ip.values())
 
     if not best or not allx:
         print("empty result, aborting", file=sys.stderr)
