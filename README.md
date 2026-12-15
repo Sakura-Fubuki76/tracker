@@ -5,7 +5,7 @@
 把 XIU2、ngosang、animeTrackerList、newTrackon 的精选与全量 Tracker 列表合并、去重后的订阅源。
 GitHub Actions 每天 04:00（Asia/Shanghai）自动重新抓取并提交。
 
-- 最后更新：2026-12-14 16:54 UTC+8
+- 最后更新：2026-12-15 22:54 UTC+8
 - 生成脚本：scripts/build.py（Python 标准库，无第三方依赖）
 - 去重规则：忽略大小写与末尾斜杠；剔除 XIU2 黑名单中的条目；只保留 http / https / udp / ws / wss 且带主机名的地址
 
@@ -13,9 +13,9 @@ GitHub Actions 每天 04:00（Asia/Shanghai）自动重新抓取并提交。
 
 | 文件 | 说明 | 条数 | GitHub Raw | jsDelivr |
 | --- | --- | ---: | --- | --- |
-| best.txt | 精选合并，日常用这个 | 111 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/best.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/best.txt |
+| best.txt | 精选合并，日常用这个 | 114 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/best.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/best.txt |
 | best_ip.txt | 精选里的纯 IP 条目（DNS 被污染时用） | 21 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/best_ip.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/best_ip.txt |
-| all.txt | 全量合并 | 1181 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/all.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/all.txt |
+| all.txt | 全量合并 | 1183 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/all.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/all.txt |
 | all_ip.txt | 全部纯 IP 条目（含 best_ip） | 257 | https://raw.githubusercontent.com/Sakura-Fubuki76/tracker/main/all_ip.txt | https://cdn.jsdelivr.net/gh/Sakura-Fubuki76/tracker@main/all_ip.txt |
 
 ## 在 qBittorrent 中使用
@@ -38,7 +38,7 @@ GitHub Actions 每天 04:00（Asia/Shanghai）自动重新抓取并提交。
 | animeTrackerList best (IP) | https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_best_ip.txt | IP 精选 · 1 条 |
 | newTrackon stable | https://newtrackon.com/api/stable | 精选 + 全量 · 65 条 |
 | XIU2 all | https://raw.githubusercontent.com/XIU2/TrackersListCollection/master/all.txt | 全量 · 146 条 |
-| ngosang all | https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt | 全量 · 95 条 |
+| ngosang all | https://raw.githubusercontent.com/ngosang/trackerslist/master/trackers_all.txt | 全量 · 93 条 |
 | animeTrackerList all | https://raw.githubusercontent.com/DeSireFire/animeTrackerList/master/AT_all.txt | 全量 · 1086 条 |
 
 ## 说明

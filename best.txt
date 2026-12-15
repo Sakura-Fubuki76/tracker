@@ -85,6 +85,8 @@ udp://tracker.wildkat.net:6969/announce
 udp://tracker.willy.pro:6969/announce
 udp://v2.iperson.xyz:6969/announce
 wss://tracker.openwebtorrent.com:443/announce
+udp://tracker2.dler.org:80/announce
+https://track3r.site:443/announce
 http://tracker.gbitt.info/announce
 https://tracker.lilithraws.cf/announce
 https://tracker1.520.jp/announce
@@ -106,6 +108,7 @@ http://www.all4nothin.net:80/announce.php
 https://tracker.gbitt.info/announce
 udp://tracker.sylphix.com:6969/announce
 http://wegkxfcivgx.ydns.eu:80/announce
+udp://tracker.fastpeer.top:6969/announce
 http://tracker.ipv6tracker.ru:80/announce
 http://echostar.ddnsfree.com:8080/announce
 http://tracker.beeimg.com:6969/announce
