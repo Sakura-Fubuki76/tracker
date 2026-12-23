@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-22T09:57:51+0800",
-  "generatedAtUtc": "2026-12-22T01:57:51Z",
+  "generatedAt": "2026-12-23T08:11:10+0800",
+  "generatedAtUtc": "2026-12-23T00:11:10Z",
   "branch": "main",
   "counts": {
     "best": 115,
-    "all": 1179,
+    "all": 1177,
     "best_ip": 21,
     "all_ip": 257
   },
@@ -16,7 +16,7 @@
         "best",
         "all"
       ],
-      "fetched": 88,
+      "fetched": 87,
       "ok": true
     },
     {
@@ -64,7 +64,7 @@
         "best",
         "all"
       ],
-      "fetched": 65,
+      "fetched": 63,
       "ok": true
     },
     {
@@ -73,7 +73,7 @@
       "tiers": [
         "all"
       ],
-      "fetched": 141,
+      "fetched": 139,
       "ok": true
     },
     {
@@ -82,7 +82,7 @@
       "tiers": [
         "all"
       ],
-      "fetched": 86,
+      "fetched": 88,
       "ok": true
     },
     {
