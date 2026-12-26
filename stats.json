@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-26T07:42:24+0800",
-  "generatedAtUtc": "2026-12-25T23:42:24Z",
+  "generatedAt": "2026-12-27T07:24:12+0800",
+  "generatedAtUtc": "2026-12-26T23:24:12Z",
   "branch": "main",
   "counts": {
     "best": 116,
@@ -16,7 +16,7 @@
         "best",
         "all"
       ],
-      "fetched": 89,
+      "fetched": 87,
       "ok": true
     },
     {
@@ -73,7 +73,7 @@
       "tiers": [
         "all"
       ],
-      "fetched": 143,
+      "fetched": 140,
       "ok": true
     },
     {
@@ -82,7 +82,7 @@
       "tiers": [
         "all"
       ],
-      "fetched": 92,
+      "fetched": 90,
       "ok": true
     },
     {
